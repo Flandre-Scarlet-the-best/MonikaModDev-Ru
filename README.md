@@ -1,6 +1,9 @@
 ![Monika After Story](https://github.com/Monika-After-Story/MonikaModDev/blob/master/Monika%20After%20Story/game/mod_assets/menu_new.png?raw=True)
 
 # Monika After Story (MAS)
+
+Этот репозиторий — персональный форк [Monika After Story](https://github.com/Monika-After-Story/MonikaModDev) для независимого развития. `master` служит зеркалом оригинального проекта, а `personal/stable` — стабильной веткой форка. Порядок работы описан в [GIT-WORKFLOW.md](GIT-WORKFLOW.md). Информация и ссылки ниже относятся к оригинальному проекту; они не объявляют отдельную сборку или релиз этого форка.
+
 Monika After Story is a mod for the free game [Doki Doki Literature Club](https://www.ddlc.moe) from [Team Salvato](http://teamsalvato.com/). MAS builds on Act 3 to create a simulator of your eternal life with Monika, featuring new events, handlers, and metacommentary!
 
 Please check the [Releases](http://www.monikaafterstory.com/releases.html) page for the latest stable build.
