@@ -89,9 +89,9 @@ Yes! DDLC has a vibrant modding community, thanks in part to Team Salvato's very
 
 The original MAS authors published the following requests for reuse of their work. Consult [LICENSE.md](LICENSE.md) for the actual retained conditions and asset-specific restrictions:
 
-Please follow Team Salvato's [IP Guidelines](http://teamsalvato.com/ip-guidelines/) for any project which includes their work.
+Please follow Team Salvato's [IP Guidelines](http://teamsalvato.com/ip-guidelines/) for any project which includes original MAS work.
 
-Please consider contacting the original MAS development team to ask permission before using our work.
+Please consider contacting the original MAS development team to ask permission before using the original MAS authors' work.
 
 Please give credit to Monika After Story for the work that you use and link back to the original project at http://www.monikaafterstory.com/. Do not claim ownership of the work others have done. Where applicable, please give individual credit for things like art assets used.
 
