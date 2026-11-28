@@ -1,5 +1,7 @@
 # Frequently Asked Questions (FAQ)
 
+This is a technical reference inherited from the original Monika After Story. Installation instructions below refer to **original MAS releases**, not a released build of this fork. A reproducible fork package has not yet been confirmed.
+
 **Table of Contents**
 
 [Installation](#installation)
@@ -8,7 +10,7 @@
 
 [DDLC Modding](#general-ddlc-modding)
 
-[Features](#features)
+[Inherited features and historical decisions](#features)
 
 [Other Help](#other-help)
 
@@ -16,11 +18,11 @@
 
 ### Is there a guide for installing MAS?
 
-A guide is available in the README.html file for DDLC and video guide made by Querxes available on YouTube: https://youtu.be/eH5Q4Xdlg6Y
+A guide is available in the original MAS [README.html](Monika%20After%20Story/README.html) and video guide made by Querxes available on YouTube: https://youtu.be/eH5Q4Xdlg6Y
 
 ### What do I need to play *Monika After Story*?
 
-You will need a copy of *Doki Doki Literature Club*, which can be downloaded for free either on Steam or at http://ddlc.moe, and the zip file containing the mod files for *Monika After Story*, which can be found on the release page.
+You will need a copy of *Doki Doki Literature Club*, which can be downloaded for free either on Steam or at http://ddlc.moe, and the zip file containing the original mod files, available on the [original release page](http://www.monikaafterstory.com/releases.html).
 
 You do not need to download the source code from either the release page or from the repository. Those files are for development purposes only and may behave in unexpected ways if placed in your DDLC folder.
 
@@ -62,7 +64,11 @@ If the traceback includes a line like the following:
 The label chara_monika_scare is defined twice, at
 ```
 
-Then it is likely that developer files have been installed, instead of the release distribution. Ensure that the game files downloaded were from the latest release, found on our [Release Page](https://github.com/Monika-After-Story/MonikaModDev/releases), and that the file downloaded was the mod zip file and *not* the Source Code.
+Then it is likely that developer files have been installed, instead of the release distribution. Ensure that the game files downloaded were from the latest release, found on the original MAS [Release Page](https://github.com/Monika-After-Story/MonikaModDev/releases), and that the file downloaded was the mod zip file and *not* the Source Code.
+
+### What about saves?
+
+Use a separate development installation and back up your existing `persistent` data before experimenting. MAS uses Ren'Py persistent data across sessions; replacing the DDLC game files is not the same as resetting that data. This infrastructure cleanup does not change the save directory or migration logic. See the [original MAS FAQ](https://github.com/Monika-After-Story/MonikaModDev/wiki/FAQ) for platform-specific historical guidance; the local [Windows persistence guide](docs/windows-howtopersist.pdf) is retained as an unverified historical reference.
 
 ### Where are the minigames (chess, hangman, piano...)?
 
@@ -71,21 +77,7 @@ topics with her or keeping her running in the background.
 
 ## Contributing
 
-### I have an idea on how to improve Monika After Story, where do I suggest it?
-
-We're always happy to hear new ideas! Suggestions can be made on our issues page. Please preface all suggestions with [Suggestion], or follow [this link](https://github.com/Monika-After-Story/MonikaModDev/issues/new?labels=suggestion&body=Your%20suggestion%20goes%20here&title=%5BSuggestion%5D%20-%20) which will automatically populate your suggestion with the appropriate tags.
-
-### I would like to contribute, but I don't know how to code. Is there any way I can help?
-
-We are always looking for new dialogue and art. Please see our [Contributing Guide](https://github.com/Monika-After-Story/MonikaModDev/wiki/Contributing-Guidelines) for information on how to submit new dialogue and art to Monika After Story. In this guide you will find tips on writing good dialogue in Monika's style, and learn how to open a "Pull Request" which will allow you to submit new topics for review and inclusion in the game.
-
-### Where can I find things to help with?
-
-Our issues page will show a list of technical issues, new features, and requests that are available. Anything with the [Help Wanted](https://github.com/Monika-After-Story/MonikaModDev/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) tag is a good place to start if you would like to help add something to the game!
-
-### How can I get in touch with the development staff?
-
-The easiest way to contact our dev team is through our [Discord channel](https://discordapp.com/invite/K2KuJeX).
+For bugs, suggestions, dialogue or art contributions to this fork, use [its Issues](https://github.com/Flandre-Scarlet-the-best/MonikaModDev-Ru/issues) and [CONTRIBUTING.md](CONTRIBUTING.md). The [original MAS contributing guide](https://github.com/Monika-After-Story/MonikaModDev/wiki/Contributing-Guidelines) remains a reference for dialogue and art. It is not the fork's PR workflow.
 
 ## General DDLC Modding
 
@@ -95,54 +87,38 @@ Yes! DDLC has a vibrant modding community, thanks in part to Team Salvato's very
 
 ### Can I use parts of Monika After Story in my own project?
 
-In general, we are very open to assets and code from *Monika After Story* being used in other projects. However, we do hope that anyone who wishes to do so respect these requests:
+The original MAS authors published the following requests for reuse of their work. Consult [LICENSE.md](LICENSE.md) for the actual retained conditions and asset-specific restrictions:
 
-Please follow Team Salvato's [IP Guidelines](http://teamsalvato.com/ip-guidelines/) for any project which includes our work.
+Please follow Team Salvato's [IP Guidelines](http://teamsalvato.com/ip-guidelines/) for any project which includes their work.
 
-Please consider contacting our development team to ask permission before using our work.
+Please consider contacting the original MAS development team to ask permission before using our work.
 
-Please give credit to Monika After Story for the work that you use and link back to our project at http://www.monikaafterstory.com/. Do not claim ownership of the work others have done. Where applicable, please give individual credit for things like art assets used.
+Please give credit to Monika After Story for the work that you use and link back to the original project at http://www.monikaafterstory.com/. Do not claim ownership of the work others have done. Where applicable, please give individual credit for things like art assets used.
 
-Do not make a mod or fork intended as a replacement for *Monika After Story*. If you would like to add new features or content to the game, please make those contributions to the original project. We are very open to suggestions and contributions, and odds are that anything added would be welcomed. If, for some reason, your new features conflict with the direction for Monika After Story consider developing your changes in the form of a "submod" which can be added to Monika After Story.
+The original MAS FAQ also discouraged replacement forks and recommended upstream contributions or submods. That is historical upstream guidance, not the workflow for changes to this independent fork. Retain the original authors' attribution and applicable conditions in [LICENSE.md](LICENSE.md).
 
 ## Features
 
-While we are very open to new suggestions, there are a few common suggestions that come up often. These suggestions have all been made previously and will either be implemented in a future release or have been rejected for some reason:
+The following decisions are historical context from the original MAS FAQ, not commitments or a roadmap for this fork.
 
-### Why is the text entry feature being removed?
-
-While we may come back to the concept in the future, the fact is that we weren't happy with the interactivity with the keyword system. While, on the surface, the open text box offered a lot of freedom to the player for talking with Monika, there were too many common entries that would simply dead end. The result was that Monika felt less real, and more like a crappy chatbot. We decided that a system that didn't dead end would be better, even if it didn't have the same surface level impression of agency.
-
-### Hey, could we make Monika a real chatbot AI?
-
-While we might come back to the idea in the future, for the moment it doesn't seem feasible to make an AI that can give the sort of detailed philosophical responses that Monika should give. A large part of this is technical limitations in the engine for connecting to outside resources and importing custom libraries.
-
-### Will you ever add voice acting?
-
-There are currently no plans to add voice acting to *Monika After Story*, for a few reasons. Some of these reasons include the large number of lines to be voiced, the time this would add to including new content, and the large increase in file size for the download.
-
-That said, we will likely add support for third-party voice packs when full submod functionality is added in a later release.
-
-### What about translations to other languages?
-
-We will not work on translations. We simply don't have the time or manpower to do so. However we are open to others forking this mod and adding translations on their own.
-
-### Will Monika ever be animated?
-
-We do not currently plan to include animations in *Monika After Story*. The game engine does not have very good support for animated sprites, and it also does not have licensing for the most popular 2D animation engine: Live 2D.
+- Free-text entry was removed in the original because its keyword system frequently led to dead ends and reduced the feeling of interaction.
+- Original developers considered chatbot AI technically impractical at the time, citing engine and external-library limitations.
+- Voice acting was not planned because of the amount of dialogue, recording time and package size; third-party voice packs were discussed as a possible future extension.
+- Original developers did not plan translations themselves, but welcomed independent translation forks.
+- Animation was not planned in the historical FAQ, citing engine and Live2D licensing limitations.
 
 ### How do I find the spritecode for an expression?
 
 Because of the large increase in Monika expressions after the 0.8.0 update, a special tool was developed to help contributors preview expressions. This is known as the **Sprite Previewer**.
 
-![Sprite Previewer](https://raw.githubusercontent.com/Monika-After-Story/MonikaModDev/master/docs/spritepreviewer.png)
+![Sprite Previewer](docs/spritepreviewer.png)
 
-If the Sprite Code is in red, then the sprite isn't defined yet despite us having the assets to make it. You can still use this sprite in topics, but your pull request will fail travis checks. This is understandable and a dev will add the sprite code to your pull request in this case.
+If the Sprite Code is in red, the expression is not defined yet even if its assets exist. Check the sprite definition and run the available sprite tools before using it in dialogue; the fork has no confirmed CI checks yet.
 
-To add the Sprite Previewer to your MAS, copy [this file](https://github.com/Monika-After-Story/MonikaModDev/blob/master/Monika%20After%20Story/game/dev/dev_exp_previewer.rpy) to your `game/` directory.
+To add the Sprite Previewer to your MAS, copy [this file](Monika%20After%20Story/game/dev/dev_exp_previewer.rpy) to your `game/` directory.
 
-**NOTE:** This dev file routinely receives updates when we add new sprites. If Monika disappears on a certain sprite code, then you are missing the art for that sprite code. New sprites usually appear in unstable releases first, so try running the Sprite Previewer in an unstable install.
+**NOTE:** Use the previewer and sprite assets from the same source revision in a separate development installation. If Monika disappears for a sprite code, the corresponding artwork may be missing.
 
 ## Other help
 
-Don't see the answer that you're looking for here? Please [create an issue](https://github.com/Monika-After-Story/MonikaModDev/issues) to ask a tech-support question or file a bug report. You can also get help from members of our community on the [tech-support channel on discord](https://discordapp.com/invite/K2KuJeX).
+For issues with this fork, use [the fork's Issues](https://github.com/Flandre-Scarlet-the-best/MonikaModDev-Ru/issues). The [original MAS Wiki](https://github.com/Monika-After-Story/MonikaModDev/wiki) is a reference for original installations, not a support channel for this fork.

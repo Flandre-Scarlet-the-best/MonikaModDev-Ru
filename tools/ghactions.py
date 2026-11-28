@@ -1,11 +1,8 @@
-## this is for travis to run
+## standalone sprite check for the inherited CI
 
 # set to True if we are checking sprites for dynamically generated sprites
 # False will be standard sprite check behavior
 is_dynamic = True
-
-import gamedir as GDIR
-GDIR.REL_PATH_GAME = "Monika After Story/game/"
 
 import spritechecker as spc
 #import spritemaker as spm

@@ -4,9 +4,7 @@
 # VER: python 2.7
 
 import os
-__clean_path = os.getcwd().replace("\\", "/")
-if "MonikaModDev/tools" not in __clean_path:
-    os.chdir("tools")
+os.chdir(os.path.dirname(os.path.realpath(__file__)))
 
 try:
     raw_input

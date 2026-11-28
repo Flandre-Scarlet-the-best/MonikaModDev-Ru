@@ -1,44 +1,74 @@
 #!/bin/bash
 
-SPACKS="/home/potato/dddlc/builds/spacks/"
+# Prepare local archives from the released spritepacks in this checkout.
+set -e
+
+if [[ $# -ne 1 || -z "$1" ]]; then
+    echo "Usage: $0 <empty-output-directory>" >&2
+    exit 1
+fi
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+RELEASED="$(cd -- "$SCRIPT_DIR/../spritepacks/released" && pwd -P)"
+command -v 7z >/dev/null || { echo "7z is required." >&2; exit 1; }
+
+# Resolve existing ancestors before creating anything; reject output inside the
+# released source tree (including via symlinks).
+OUTPUT="$1"
+if [[ "$OUTPUT" != /* ]]; then
+    OUTPUT="$PWD/$OUTPUT"
+fi
+# Resolve the parent of the first missing path component.
+PARENT="$OUTPUT"
+SUFFIX=""
+while [[ ! -e "$PARENT" && ! -L "$PARENT" ]]; do
+    SUFFIX="/$(basename -- "$PARENT")$SUFFIX"
+    PARENT="$(dirname -- "$PARENT")"
+done
+PARENT="$(cd -- "$PARENT" && pwd -P)"
+OUTPUT="$PARENT$SUFFIX"
+# Reject traversal components in the unresolved suffix.
+case "$SUFFIX/" in
+    */../*|*/./*) echo "Use an output path without . or .. components." >&2; exit 1 ;;
+esac
+case "$OUTPUT/" in
+    "$RELEASED/"*) echo "Output must be outside the released spritepacks." >&2; exit 1 ;;
+esac
+
+mkdir -p -- "$OUTPUT"
+cd -- "$OUTPUT"
+if [[ -n "$(ls -A)" ]]; then
+    echo "Output directory must be empty." >&2
+    exit 1
+fi
+
 SCOMB="sp_combined"
 SCOMB_G="${SCOMB}/gifts"
 SCOMB_MA="${SCOMB}/mod_assets"
-
 ZIP_SPACK="spritepacks.zip"
 ZIP_SPACK_C="spritepacks-combined.zip"
 
-# now grab all spritepacks and copy to spacks
-for dir in /home/potato/gitDirect/MonikaModDev/spritepacks/released/*; do
-    if [ -d "$dir" ]; then
-        for pack in ${dir}/*; do
-            if [ -d "$pack" ]; then
-                cp -r "$pack" ${SPACKS}
+for dir in "$RELEASED"/*; do
+    if [[ -d "$dir" ]]; then
+        for pack in "$dir"/*; do
+            if [[ -d "$pack" ]]; then
+                cp -r -- "$pack" .
             fi
         done
     fi
 done
 
-# do initial stuff when loading dir
-cd ${SPACKS}
-rm ${ZIP_SPACK} ${ZIP_SPACK_C}
-rm -rf ${SCOMB}
+7z a "$ZIP_SPACK" *
 
-# and compile into spritepacks.zip
-7z a ${ZIP_SPACK} *
-
-# then setup a gifts + mod_assets
-mkdir ${SCOMB} ${SCOMB_G} ${SCOMB_MA}
+mkdir -p -- "$SCOMB_G" "$SCOMB_MA"
 for dir in ./*; do
-    if [[ -d "$dir" && "$dir" != "./sp_combined" ]]; then
-        if [[ -d "$dir"/gifts ]]; then
-            cp -rf "$dir"/gifts/* ${SCOMB_G}/
+    if [[ -d "$dir" && "$dir" != "./$SCOMB" ]]; then
+        if [[ -d "$dir/gifts" ]]; then
+            cp -rf -- "$dir/gifts/." "$SCOMB_G/"
         fi
-        cp -rf "$dir"/mod_assets/* ${SCOMB_MA}/
+        cp -rf -- "$dir/mod_assets/." "$SCOMB_MA/"
     fi
 done
 
-# and compile into zip
-7z a ${ZIP_SPACK_C} ./${SCOMB}/*
-
+7z a "$ZIP_SPACK_C" "./$SCOMB"/*
 echo "spritepacks updated"

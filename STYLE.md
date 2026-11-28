@@ -1,7 +1,6 @@
 # Coding Style
 
-We don't have a strict style guideline, but here's a couple of conventions
-we like to follow:
+These conventions are inherited from MAS and apply to the existing Ren'Py/Python 2.7 code in this fork.
 
 ### Indentation
 
@@ -12,8 +11,7 @@ we like to follow:
 Label names should be lowercase and separated with underscores (`monika_twitter`). 
 If you use many labels for a related subprogram, prefix them with `mas` and the
 name of your subprogram (i.e: `mas_coolfungame_flowstart`). **Exceptions to
-this rule:** Monika topics/greetings/farewells, although this may changed in
-the future.
+this rule:** Monika topics/greetings/farewells; preserve their existing naming contracts.
 
 Certain prefixes are reserved:
 
@@ -109,9 +107,7 @@ Because its already loaded with data from the stock game, **avoid using this
 if you can**. (I.e: instead of using a persistent to check if an event has been
 seen, use `renpy.seen_label` or `seen_event`.
 
-**Prefix all persistent variable names with `_mas_`.** (We are currently in 
-progress of converting all currently created `persistent` values to be prefixed
-correctly)
+**Prefix new persistent variable names with `_mas_`.** Do not rename existing persistent fields merely for style: existing saves and migrations depend on them.
 
 ### Constants
 
@@ -149,6 +145,6 @@ assets, group them into a subfolder.
 ### 3rd-party Packages
 
 If you can do it without using an external package, then do it without the
-external package. Exceptions must be discussed with the dev team. If whatever
+external package. Discuss exceptions with the fork maintainer before adding dependencies. If whatever
 library you want to add is more than a megabyte, it almost certainly will **not**
 be allowed.
